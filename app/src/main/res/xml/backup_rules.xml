@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Preserve user reading progress, bookmarks, Tasbih counters, Academy progress, and preferences -->
+    <include domain="database" path="al_quran_digital.db" />
+    <include domain="file" path="datastore/" />
+    <include domain="sharedpref" path="." />
+</full-backup-content>

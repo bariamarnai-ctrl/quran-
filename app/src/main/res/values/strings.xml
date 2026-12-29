@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">Al-Quran Digital</string>
+    <string name="bismillah_arabic">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</string>
+    <string name="bismillah_meaning">In the name of Allah, the Most Compassionate, the Most Merciful</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_quran">Quran</string>
+    <string name="nav_audio">Audio</string>
+    <string name="nav_dua">Dua</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_hero_banner">Decorative Islamic geometric banner</string>
+    <string name="cd_search">Search Quran</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_bookmark">Toggle bookmark</string>
+    <string name="cd_copy">Copy verse</string>
+    <string name="cd_share">Share verse</string>
+    <string name="cd_play_pause">Play or pause audio</string>
+    <string name="cd_previous">Previous</string>
+    <string name="cd_next">Next</string>
+    <string name="cd_repeat">Repeat mode</string>
+    <string name="cd_tasbih_ring">Digital tasbih counter ring</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_font_settings">Typography settings</string>
+    <string name="cd_import_dataset">Import verified dataset</string>
+    <string name="cd_info">Verse details</string>
+    <string name="cd_delete">Delete</string>
+
+    <!-- Official Branding & Identity (Centralized) -->
+    <string name="official_app_name">AL-QURAN DIGITAL</string>
+    <string name="brand_name">IQRAFUL</string>
+    <string name="powered_by_brand">Powered by IQRAFUL</string>
+    <string name="developer_name">MD Arif Bin Younus</string>
+    <string name="developer_label">Developer: MD Arif Bin Younus</string>
+    <string name="about_screen_title">About AL-QURAN DIGITAL</string>
+    <string name="about_brand_label">Brand: IQRAFUL</string>
+    <string name="about_version_format">Version %1$s</string>
+    <string name="about_app_description">A modern, offline-ready multilingual Al-Quran reader with Arabic text, Bengali and English translations, 114 Surahs, 30 Juz, 604 Mushaf pages, Dua collection, Tafsir architecture, and digital Tasbih.</string>
+    <string name="about_app_description_bn">আরবি পাঠ, বাংলা ও ইংরেজি অনুবাদ, ১১৪টি সূরা, ৩০ পারা, ৬০৪ মুসহাফ পৃষ্ঠা, দুআ, তাফসীর ও তাসবীহ সহ আধুনিক অফলাইন-সমর্থিত আল-কুরআন অ্যাপ।</string>
+    <string name="cd_app_emblem">AL-QURAN DIGITAL emblem</string>
+    <string name="cd_splash_branding">AL-QURAN DIGITAL, Powered by IQRAFUL</string>
+</resources>

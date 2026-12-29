@@ -1,0 +1,6 @@
+{
+  "name": "Al-Quran Digital",
+  "description": "Multilingual offline-ready Al-Quran reader with dual themes, 114 Surahs, 30 Juz, 604 Mushaf pages, audio player hub, Dua collection, Tafsir architecture, and Tasbih counter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

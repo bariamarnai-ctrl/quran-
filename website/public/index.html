@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AL-QURAN DIGITAL — Powered by IQRAFUL</title>
+  <meta name="description" content="AL-QURAN DIGITAL (Powered by IQRAFUL · Developer: MD Arif Bin Younus) — Verified offline Quran reader, Quran Learning Academy, Islamic Calendar, Prayer Times, and Qibla Compass for Android.">
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/emblem.svg" alt="AL-QURAN DIGITAL emblem">
+        <div class="brand-text">
+          <strong>AL-QURAN DIGITAL</strong>
+          <span>Powered by IQRAFUL</span>
+        </div>
+      </a>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button id="lang-bn" class="lang-btn active" type="button" aria-pressed="true">বাংলা</button>
+        <button id="lang-en" class="lang-btn" type="button" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <p class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
+            <h1>AL-QURAN DIGITAL</h1>
+            <p class="powered-by">Powered by IQRAFUL</p>
+            <p class="hero-desc" data-lang="bn">
+              সম্পূর্ণ অফলাইন-সমর্থিত আধুনিক আল-কুরআন অ্যাপ — যাচাইকৃত ৬,২৩৬ আয়াতের উসমানি পাঠ, বাংলা ও ইংরেজি অনুবাদ, কুরআন শিক্ষা একাডেমি, ইসলামিক ক্যালেন্ডার, নামাজের সময় ও কিবলা কম্পাস সহ।
+            </p>
+            <p class="hero-desc hidden" data-lang="en">
+              A modern, offline-first Android Al-Quran app featuring the complete verified 6,236-ayah Uthmani Mushaf, Bengali &amp; English translations, Quran Learning Academy, Islamic Calendar, Prayer Times, and Qibla Compass.
+            </p>
+            <div class="pill-row">
+              <span class="pill" id="hero-version-pill">v1.0.0</span>
+              <span class="pill neutral" data-lang="bn">ফ্রি · বিজ্ঞাপনমুক্ত · অফলাইন</span>
+              <span class="pill neutral hidden" data-lang="en">Free · Ad-Free · Offline-First</span>
+              <span class="pill neutral">Developer: MD Arif Bin Younus</span>
+            </div>
+            <div class="btn-row">
+              <a id="hero-download-btn" class="btn btn-primary" href="#download" aria-disabled="true">
+                <span data-lang="bn">Android APK ডাউনলোড</span>
+                <span data-lang="en" class="hidden">Download Android APK</span>
+              </a>
+              <a class="btn btn-secondary" href="#install">
+                <span data-lang="bn">ইনস্টল ও আপগ্রেড গাইড</span>
+                <span data-lang="en" class="hidden">Install &amp; Upgrade Guide</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-emblem-wrap">
+            <img class="hero-emblem" src="assets/emblem.svg" alt="AL-QURAN DIGITAL Islamic geometric emblem">
+            <div class="status-note" data-lang="bn">
+              সরাসরি পাবলিক APK বিতরণ (GitHub Releases)। এখনো Google Play Store-এ প্রকাশিত নয়।
+            </div>
+            <div class="status-note hidden" data-lang="en">
+              Direct public APK distribution via GitHub Releases. Not yet published on Google Play.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section">
+      <div class="container">
+        <h2 class="section-title">
+          <span data-lang="bn">Android APK ডাউনলোড</span>
+          <span data-lang="en" class="hidden">Android APK Download</span>
+        </h2>
+        <p class="section-sub">
+          <span data-lang="bn">এই ওয়েবসাইটটি শুধুমাত্র স্ট্যাটিক তথ্যের জন্য (Firebase Hosting Spark)। APK ফাইলটি সরাসরি GitHub Releases থেকে সরবরাহ করা হবে।</span>
+          <span data-lang="en" class="hidden">This website is static-only (Firebase Hosting Spark). Signed APK binaries are distributed exclusively through public GitHub Releases.</span>
+        </p>
+
+        <div class="download-grid">
+          <div class="card">
+            <div class="btn-row">
+              <a id="download-apk-btn" class="btn btn-primary" href="#download" aria-disabled="true">
+                <span data-lang="bn">সর্বশেষ APK ডাউনলোড (GitHub Releases)</span>
+                <span data-lang="en" class="hidden">Download Latest APK (GitHub Releases)</span>
+              </a>
+              <a id="github-releases-btn" class="btn btn-secondary hidden" href="#download">
+                <span data-lang="bn">সব রিলিজ দেখুন</span>
+                <span data-lang="en" class="hidden">View All Releases</span>
+              </a>
+            </div>
+
+            <div id="download-fallback" class="callout" role="status">
+              <strong data-lang="bn">APK ডাউনলোড লিংক এখনো যুক্ত করা হয়নি</strong>
+              <strong data-lang="en" class="hidden">APK download link is not yet published</strong>
+              <span data-lang="bn">মালিক যখন সাইনকৃত রিলিজ APK ফাইলটি GitHub Releases-এ আপলোড করে <code>config.js</code>-এ আসল লিংক, সাইজ এবং SHA-256 চেকসাম যুক্ত করবেন, তখন এখানে সরাসরি ডাউনলোড বাটন সক্রিয় হবে।</span>
+              <span data-lang="en" class="hidden">Once the owner uploads the signed release APK to GitHub Releases and configures the real URL, file size, and SHA-256 checksum in <code>config.js</code>, this download button will become active automatically.</span>
+            </div>
+
+            <div class="checksum-box">
+              <div style="font-size:0.82rem;color:#b8c9c1;font-weight:600;">
+                <span data-lang="bn">SHA-256 চেকসাম (ফাইলের সত্যতা যাচাইয়ের জন্য)</span>
+                <span data-lang="en" class="hidden">SHA-256 Checksum (verify file integrity)</span>
+              </div>
+              <div class="checksum-row">
+                <span id="sha256-value" class="mono"></span>
+                <button id="copy-sha256" type="button" class="btn btn-secondary btn-small hidden">কপি</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px;color:#e5c65c;">
+              <span data-lang="bn">রিলিজ বিবরণ</span>
+              <span data-lang="en" class="hidden">Release Details</span>
+            </h3>
+            <table class="meta-table">
+              <tr>
+                <th><span data-lang="bn">অ্যাপের নাম</span><span data-lang="en" class="hidden">App Name</span></th>
+                <td>AL-QURAN DIGITAL</td>
+              </tr>
+              <tr>
+                <th><span data-lang="bn">সংস্করণ</span><span data-lang="en" class="hidden">Version</span></th>
+                <td id="meta-version">1.0.0 (code 1)</td>
+              </tr>
+              <tr>
+                <th><span data-lang="bn">প্রকাশের তারিখ</span><span data-lang="en" class="hidden">Release Date</span></th>
+                <td id="meta-date"></td>
+              </tr>
+              <tr>
+                <th><span data-lang="bn">ফাইলের আকার</span><span data-lang="en" class="hidden">File Size</span></th>
+                <td id="meta-size"></td>
+              </tr>
+              <tr>
+                <th><span data-lang="bn">প্যাকেজ আইডি</span><span data-lang="en" class="hidden">Package ID</span></th>
+                <td id="meta-package" class="mono">com.aistudio.alqurandigital.kqzmpn</td>
+              </tr>
+              <tr>
+                <th><span data-lang="bn">ন্যূনতম অ্যান্ড্রয়েড</span><span data-lang="en" class="hidden">Min Android</span></th>
+                <td id="meta-android">Android 7.0 (API 24)</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">
+          <span data-lang="bn">মূল বৈশিষ্ট্যসমূহ</span>
+          <span data-lang="en" class="hidden">Key Features</span>
+        </h2>
+        <p class="section-sub">
+          <span data-lang="bn">আন্তর্জাতিক মুসলিম ব্যবহারকারীদের জন্য নির্মিত, বিশেষ করে বাংলা ও ইংরেজি ভাষাভাষীদের উপযোগী।</span>
+          <span data-lang="en" class="hidden">Designed for international Muslim users with dedicated Bengali and English support.</span>
+        </p>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3><span data-lang="bn">সম্পূর্ণ যাচাইকৃত কুরআন</span><span data-lang="en" class="hidden">Verified Complete Quran</span></h3>
+            <p data-lang="bn">১১৪ সূরা, ৩০ পারা, ৬০৪ মুসহাফ পৃষ্ঠা ও ৬,২৩৬ আয়াতের উসমানি আরবি পাঠ (Tanzil v1.1 CC BY 3.0), বাংলা ও ইংরেজি অনুবাদ সহ সম্পূর্ণ অফলাইন।</p>
+            <p data-lang="en" class="hidden">All 114 Surahs, 30 Juz, 604 Mushaf pages, and 6,236 Uthmani ayahs (Tanzil v1.1 CC BY 3.0) with offline Bengali &amp; English translations.</p>
+          </article>
+          <article class="feature-card">
+            <h3><span data-lang="bn">কুরআন শিক্ষা একাডেমি</span><span data-lang="en" class="hidden">Quran Learning Academy</span></h3>
+            <p data-lang="bn">৯টি ধাপ, ১৫টি পাঠ, ২৮টি আরবি হরফ, ৮টি সদৃশ জোড়া, ৫টি মাখরাজ, ১৮টি সিফাত ও ১৬টি কুইজ। শিক্ষক যাচাই ও অডিও এখনো অপেক্ষমাণ হিসেবে স্পষ্টভাবে চিহ্নিত।</p>
+            <p data-lang="en" class="hidden">9 levels, 15 lessons, 28 Arabic letters, 8 confused pairs, 5 Makharij areas, 18 Sifaat items, and 16 quizzes. Pending teacher audio/review honestly labeled.</p>
+          </article>
+          <article class="feature-card">
+            <h3><span data-lang="bn">ইসলামিক ক্যালেন্ডার</span><span data-lang="en" class="hidden">Islamic Calendar</span></h3>
+            <p data-lang="bn">হিজরি ও গ্রেগরিয়ান তারিখ, ১২টি মাসের বাংলা/আরবি/ইংরেজি নাম, বাংলাদেশের জন্য -১/০/+১ চাঁদ দেখার সমন্বয় ও অফিশিয়াল ওভাররাইড।</p>
+            <p data-lang="en" class="hidden">Dual Hijri/Gregorian calendar, 12 bilingual months, -1/0/+1 moon-sighting adjustment, and user-entered official overrides.</p>
+          </article>
+          <article class="feature-card">
+            <h3><span data-lang="bn">নামাজের সময়সূচি</span><span data-lang="en" class="hidden">Prayer Times</span></h3>
+            <p data-lang="bn">অফলাইন জ্যোতির্বৈজ্ঞানিক হিসাব (ডিফল্ট: করাচি, হানাফি, ঢাকা), মাসিক সময়সূচি, লাইভ কাউন্টডাউন, ঐচ্ছিক AlAdhan সিঙ্ক ও রিমাইন্ডার।</p>
+            <p data-lang="en" class="hidden">Offline Meeus astronomical engine (defaults: Karachi, Hanafi, Dhaka), monthly timetable, live countdown across midnight, optional AlAdhan sync, and reminders.</p>
+          </article>
+          <article class="feature-card">
+            <h3><span data-lang="bn">কিবলা কম্পাস</span><span data-lang="en" class="hidden">Qibla Compass</span></h3>
+            <p data-lang="bn">কাবা শরীফের সঠিক স্থানাঙ্কের ভিত্তিতে দিক ও দূরত্ব, স্ক্রিন রোটেশন ও ডিক্লিনেশন সমন্বয়, ক্যালিব্রেশন গাইড ও সেন্সর-বিহীন ফলব্যাক।</p>
+            <p data-lang="en" class="hidden">Great-circle bearing and distance to the Kaaba, DisplayManager rotation remapping, GeomagneticField declination, calibration guide, and static fallback.</p>
+          </article>
+          <article class="feature-card">
+            <h3><span data-lang="bn">দুআ, তাসবীহ ও দুইটি থিম</span><span data-lang="en" class="hidden">Duas, Tasbih &amp; Dual Themes</span></h3>
+            <p data-lang="bn">১৩টি দুআ ক্যাটাগরি, ডিজিটাল তাসবীহ, সার্চ, বুকমার্ক, প্রিমিয়াম ইসলামিক ও সিম্পল অ্যান্ড ক্লিন থিম এবং সম্পূর্ণ প্রাইভেসি।</p>
+            <p data-lang="en" class="hidden">13 Dua categories, digital Tasbih counter, full search, bookmarks, Premium Islamic &amp; Simple &amp; Clean themes, and device-only privacy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & Upgrade Instructions -->
+    <section id="install" class="section">
+      <div class="container">
+        <h2 class="section-title">
+          <span data-lang="bn">ইনস্টলেশন ও আপগ্রেড নির্দেশনা</span>
+          <span data-lang="en" class="hidden">Installation &amp; Upgrade Instructions</span>
+        </h2>
+
+        <div class="callout danger">
+          <strong data-lang="bn">গুরুত্বপূর্ণ সতর্কতা: আপগ্রেড করার আগে পুরোনো অ্যাপ আনইনস্টল করবেন না!</strong>
+          <strong data-lang="en" class="hidden">Important Warning: DO NOT uninstall the old version before upgrading!</strong>
+          <span data-lang="bn">পুরোনো সংস্করণ আনইনস্টল করলে আপনার ফোনে সংরক্ষিত বুকমার্ক, পড়ার অগ্রগতি, তাসবীহ এবং একাডেমি প্রগ্রেস মুছে যেতে পারে। নতুন APK সরাসরি পুরোনো অ্যাপের ওপর ইনস্টল করুন।</span>
+          <span data-lang="en" class="hidden">Uninstalling the existing version may permanently delete your local bookmarks, reading progress, Tasbih counters, and Academy history. Install the new signed APK directly over the existing version.</span>
+        </div>
+
+        <div class="two-col" style="margin-top:18px;">
+          <div class="card">
+            <h3 style="margin:0 0 10px;color:#e5c65c;">
+              <span data-lang="bn">প্রথমবার ইনস্টল করার নিয়ম</span>
+              <span data-lang="en" class="hidden">First-Time Installation</span>
+            </h3>
+            <ol class="steps-list" data-lang="bn">
+              <li>উপরের <strong>GitHub Releases</strong> বাটন থেকে সর্বশেষ <code>.apk</code> ফাইলটি ডাউনলোড করুন।</li>
+              <li>নিরাপত্তার জন্য উপরের <strong>SHA-256 চেকসাম</strong> এর সাথে ফাইলের চেকসাম মিলিয়ে নিন।</li>
+              <li>ফোনের ফাইল ম্যানেজার বা ডাউনলোড নোটিফিকেশন থেকে APK ফাইলটিতে ট্যাপ করুন।</li>
+              <li>Android চাইলে <em>“Allow from this source / অজানা উৎস থেকে ইনস্টল”</em> অনুমতি দিন।</li>
+              <li><strong>Install</strong> বাটনে চাপ দিয়ে অপেক্ষা করুন এবং অ্যাপটি ওপেন করুন।</li>
+            </ol>
+            <ol class="steps-list hidden" data-lang="en">
+              <li>Download the latest <code>.apk</code> file from the official <strong>GitHub Releases</strong> button above.</li>
+              <li>Verify the downloaded file matches the published <strong>SHA-256 checksum</strong> above.</li>
+              <li>Tap the APK file in your browser downloads or file manager.</li>
+              <li>If prompted by Android, enable <em>“Install unknown apps”</em> for that browser/file manager.</li>
+              <li>Tap <strong>Install</strong> and open AL-QURAN DIGITAL.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 10px;color:#e5c65c;">
+              <span data-lang="bn">নতুন সংস্করণে আপগ্রেড করার নিয়ম</span>
+              <span data-lang="en" class="hidden">Upgrading to a Newer Version</span>
+            </h3>
+            <ol class="steps-list" data-lang="bn">
+              <li><strong>পুরোনো অ্যাপ আনইনস্টল করবেন না।</strong></li>
+              <li>নতুন উচ্চতর <code>versionCode</code> যুক্ত সাইনকৃত APK ডাউনলোড করুন।</li>
+              <li>সরাসরি APK ফাইলটিতে ট্যাপ করে <strong>Update / Install</strong> নির্বাচন করুন।</li>
+              <li>একই <code>applicationId</code> ও সাইনিং কী থাকলে আপনার সব ডেটা সুরক্ষিত থাকবে।</li>
+              <li>আপডেট শেষে Settings → About থেকে নতুন ভার্সন নিশ্চিত করুন।</li>
+            </ol>
+            <ol class="steps-list hidden" data-lang="en">
+              <li><strong>Do not uninstall</strong> the installed version.</li>
+              <li>Download the newer signed APK with a higher <code>versionCode</code>.</li>
+              <li>Open the APK directly and choose <strong>Update / Install</strong>.</li>
+              <li>Because the <code>applicationId</code> and signing key stay identical, your data is preserved.</li>
+              <li>Confirm the new version in Settings → About.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Changelog -->
+    <section id="changelog" class="section">
+      <div class="container">
+        <h2 class="section-title">
+          <span data-lang="bn">চেঞ্জলগ ও পূর্ববর্তী রিলিজ</span>
+          <span data-lang="en" class="hidden">Changelog &amp; Previous Releases</span>
+        </h2>
+        <div id="changelog-container"></div>
+        <h3 style="margin:18px 0 8px;color:#e5c65c;">
+          <span data-lang="bn">পূর্ববর্তী রিলিজসমূহ</span>
+          <span data-lang="en" class="hidden">Previous Releases</span>
+        </h3>
+        <div id="previous-releases-container"></div>
+      </div>
+    </section>
+
+    <!-- Privacy & Support -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="two-col">
+          <div class="card">
+            <h2 class="section-title" style="font-size:1.3rem;">
+              <span data-lang="bn">প্রাইভেসি ও নিরাপত্তা</span>
+              <span data-lang="en" class="hidden">Privacy &amp; Security</span>
+            </h2>
+            <p data-lang="bn" style="font-size:0.92rem;color:#dce9e3;">
+              কোনো অ্যাকাউন্ট, লগইন, বিজ্ঞাপন বা ট্র্যাকিং নেই। বুকমার্ক, তাসবীহ, পড়ার অগ্রগতি ও একাডেমি ডেটা শুধু আপনার ফোনেই সংরক্ষিত থাকে। লোকেশন ও নোটিফিকেশন অনুমতি সম্পূর্ণ ঐচ্ছিক।
+            </p>
+            <p data-lang="en" class="hidden" style="font-size:0.92rem;color:#dce9e3;">
+              No accounts, logins, ads, or analytics tracking. Bookmarks, Tasbih counters, reading progress, and Academy records remain strictly on your device. Location and notification permissions are strictly optional.
+            </p>
+            <a class="btn btn-secondary btn-small" href="privacy.html">
+              <span data-lang="bn">সম্পূর্ণ প্রাইভেসি পলিসি পড়ুন</span>
+              <span data-lang="en" class="hidden">Read Full Privacy Policy</span>
+            </a>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title" style="font-size:1.3rem;">
+              <span data-lang="bn">সাপোর্ট ও তথ্যসূত্র</span>
+              <span data-lang="en" class="hidden">Support &amp; Sources</span>
+            </h2>
+            <p style="font-size:0.9rem;margin:0 0 8px;">
+              <strong><span data-lang="bn">যোগাযোগ:</span><span data-lang="en" class="hidden">Contact:</span></strong>
+              <span id="support-contact-value"></span>
+            </p>
+            <p style="font-size:0.86rem;color:#b8c9c1;margin:0;">
+              <span data-lang="bn">কুরআন আরবি পাঠ: <a href="https://tanzil.net" rel="noopener noreferrer">Tanzil Project</a> (CC BY 3.0)। অনুবাদ: মাওলানা মুহিউদ্দীন খান (বাংলা) ও Saheeh International (ইংরেজি)।</span>
+              <span data-lang="en" class="hidden">Arabic Quran text: <a href="https://tanzil.net" rel="noopener noreferrer">Tanzil Project</a> (CC BY 3.0). Translations: Maulana Muhiuddin Khan (Bengali) &amp; Saheeh International (English).</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">AL-QURAN DIGITAL</div>
+      <div class="footer-sub">Powered by IQRAFUL</div>
+      <div class="footer-sub" style="color:#dce9e3;">Developer: MD Arif Bin Younus</div>
+      <div class="footer-links">
+        <a href="#download"><span data-lang="bn">ডাউনলোড</span><span data-lang="en" class="hidden">Download</span></a>
+        <a href="#install"><span data-lang="bn">ইনস্টল গাইড</span><span data-lang="en" class="hidden">Install Guide</span></a>
+        <a href="privacy.html"><span data-lang="bn">প্রাইভেসি পলিসি</span><span data-lang="en" class="hidden">Privacy Policy</span></a>
+        <a href="https://tanzil.net" rel="noopener noreferrer">Tanzil Project</a>
+      </div>
+      <p class="footer-note">
+        <span data-lang="bn">বিঃদ্রঃ এই অ্যাপটি এখনো Google Play Store-এ প্রকাশিত বা অনুমোদিত নয়।</span>
+        <span data-lang="en" class="hidden">Note: This app is not yet published on or approved by Google Play.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
