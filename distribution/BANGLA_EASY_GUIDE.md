@@ -39,15 +39,18 @@ keytool -genkeypair -v -keystore my-upload-key.jks -keyalg RSA -keysize 2048 -va
 2. **`STORE_PASSWORD`** — কীস্টোরের পাসওয়ার্ড।
 3. **`KEY_PASSWORD`** — কী-এর পাসওয়ার্ড।
 
-### ধাপ ৪: এক ক্লিকে v1.0.0 Release APK তৈরি করুন
+### ধাপ ৪: এক ক্লিকে Release Signed APK তৈরি করুন (এখনো পাবলিক রিলিজ ছাড়া)
 1. GitHub রিপোজিটরির **Actions** ট্যাবে যান।
-2. বাম পাশ থেকে **`Build & Publish Signed Release APK`** নির্বাচন করুন।
-3. ডান পাশের **`Run workflow`** বাটনে ক্লিক করুন → `release_tag` ঘরে `v1.0.0` লিখুন → সবুজ **`Run workflow`** বাটনে চাপ দিন।
-4. কয়েক মিনিট অপেক্ষা করলে:
-   - আপনার **Releases** পেজে (`https://github.com/bariamarnai-ctrl/myquran/releases`) `v1.0.0` তৈরি হয়ে যাবে।
-   - সাইনকৃত APK আপলোড থাকবে।
-   - রিলিজ নোটের নিচে **আসল Download URL**, **ফাইলের সাইজ**, **তারিখ** এবং **SHA-256** কপি করার জন্য প্রস্তুত থাকবে।
-   - ভবিষ্যতের Google Play Store-এর জন্য `.aab` ফাইলটি Actions → Artifacts-এ ৯০ দিনের জন্য সংরক্ষিত থাকবে (সেখান থেকে ডাউনলোড করে ব্যাকআপ রাখুন)।
+2. বাম পাশ থেকে **`Build Signed Release APK`** নির্বাচন করুন।
+3. ডান পাশের **`Run workflow`** বাটনে ক্লিক করুন:
+   - `release_tag`: `v1.0.0`
+   - `publish_release`: **`false`** (ডিফল্ট) রাখুন — এতে কোনো পাবলিক রিলিজ তৈরি হবে না।
+4. সবুজ **`Run workflow`** বাটনে চাপ দিন এবং কয়েক মিনিট অপেক্ষা করুন।
+5. শেষ হলে নিচে **Artifacts** অংশ থেকে:
+   - **`al-quran-digital-apk-v1.0.0`** (সাইনকৃত Release APK — আগে নিজের ফোনে টেস্ট করুন)
+   - **`al-quran-digital-aab-v1.0.0`** (ভবিষ্যতের Google Play Store-এর জন্য)
+   ডাউনলোড করুন।
+6. যখন পাবলিক রিলিজ প্রকাশ করতে চাইবেন, তখন আবার **Run workflow** চালিয়ে `publish_release` **`true`** করে দিলেই `v1.0.0` Release, আসল Download URL এবং SHA-256 তৈরি হয়ে যাবে।
 
 ### ধাপ ৫: ওয়েবসাইটের Download বাটনে আসল লিংক যুক্ত করুন ও Firebase-এ প্রকাশ করুন
 1. GitHub Release-এ তৈরি হওয়া ৪টি লাইন (`releaseDate`, `fileSizeLabel`, `sha256`, `apkDownloadUrl`) **`website/public/config.js`** ফাইলে বসান।

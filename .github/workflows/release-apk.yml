@@ -1,4 +1,4 @@
-name: Build & Publish Signed Release APK
+name: Build Signed Release APK
 
 on:
   workflow_dispatch:
@@ -7,6 +7,11 @@ on:
         description: "Release tag (e.g. v1.0.0). Leave blank to use versionName from app/build.gradle.kts."
         required: false
         type: string
+      publish_release:
+        description: "Publish public GitHub Release now? Keep FALSE to only build & save APK/AAB as private Artifacts."
+        required: true
+        default: false
+        type: boolean
   push:
     tags:
       - "v*"
@@ -16,7 +21,7 @@ permissions:
 
 jobs:
   release:
-    name: Test, Sign APK/AAB & Create GitHub Release
+    name: Test & Build Signed APK/AAB
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -40,19 +45,32 @@ jobs:
           HAS_STORE_PASS: ${{ secrets.STORE_PASSWORD }}
           HAS_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [[ -z "$HAS_KEYSTORE" || -z "$HAS_STORE_PASS" || -z "$HAS_KEY_PASS" ]]; then
-            echo "::error::Missing GitHub Secrets. Please add ANDROID_KEYSTORE_BASE64, STORE_PASSWORD, and KEY_PASSWORD under Settings -> Secrets and variables -> Actions."
+          MISSING=()
+          [[ -z "$HAS_KEYSTORE" ]] && MISSING+=("ANDROID_KEYSTORE_BASE64")
+          [[ -z "$HAS_STORE_PASS" ]] && MISSING+=("STORE_PASSWORD")
+          [[ -z "$HAS_KEY_PASS" ]] && MISSING+=("KEY_PASSWORD")
+          if (( ${#MISSING[@]} > 0 )); then
+            echo "::error::Missing GitHub Secrets: ${MISSING[*]}. Add them under Settings -> Secrets and variables -> Actions."
             exit 1
           fi
 
-      - name: Decode upload keystore into temporary runner storage
+      - name: Decode & validate upload keystore
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
         run: |
           umask 077
           KEYSTORE_FILE="${RUNNER_TEMP}/my-upload-key.jks"
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$KEYSTORE_FILE"
           chmod 600 "$KEYSTORE_FILE"
+          if [[ ! -s "$KEYSTORE_FILE" ]]; then
+            echo "::error::Decoded keystore is empty. Check ANDROID_KEYSTORE_BASE64 secret."
+            exit 1
+          fi
+          if ! keytool -list -keystore "$KEYSTORE_FILE" -alias upload -storepass:env STORE_PASSWORD >/dev/null 2>&1; then
+            echo "::error::Could not open keystore with alias 'upload' and STORE_PASSWORD. Verify ANDROID_KEYSTORE_BASE64, alias ('upload'), and STORE_PASSWORD."
+            exit 1
+          fi
           echo "KEYSTORE_PATH=${KEYSTORE_FILE}" >> "$GITHUB_ENV"
 
       - name: Read version metadata
@@ -87,7 +105,6 @@ jobs:
       - name: Prepare APK/AAB files and compute SHA-256
         id: artifacts
         env:
-          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
           TAG: ${{ steps.meta.outputs.tag }}
           REPO: ${{ github.repository }}
         run: |
@@ -124,6 +141,13 @@ jobs:
             fi
           fi
 
+      - name: Save signed APK as private workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: al-quran-digital-apk-${{ steps.meta.outputs.tag }}
+          path: ${{ steps.artifacts.outputs.apk_path }}
+          retention-days: 30
+
       - name: Save signed AAB as private workflow artifact (for future Google Play)
         uses: actions/upload-artifact@v4
         with:
@@ -131,7 +155,33 @@ jobs:
           path: ${{ steps.artifacts.outputs.aab_path }}
           retention-days: 90
 
+      - name: Write build summary
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+          SHA256: ${{ steps.artifacts.outputs.sha256 }}
+          SIZE_MB: ${{ steps.artifacts.outputs.size_mb }}
+          RELEASE_DATE: ${{ steps.artifacts.outputs.release_date }}
+          PUBLISHED: ${{ github.event_name == 'push' || inputs.publish_release == true }}
+        run: |
+          {
+            echo "## AL-QURAN DIGITAL — Signed Release Build (${TAG})"
+            echo "**Powered by IQRAFUL** · **Developer: MD Arif Bin Younus**"
+            echo ""
+            echo "- **Version:** ${VERSION_NAME} (versionCode ${VERSION_CODE})"
+            echo "- **Build Date:** ${RELEASE_DATE}"
+            echo "- **APK Size:** ${SIZE_MB}"
+            echo "- **SHA-256:** \`${SHA256}\`"
+            if [[ "$PUBLISHED" == "true" ]]; then
+              echo "- **Release Status:** Published to GitHub Releases"
+            else
+              echo "- **Release Status:** Private Artifact only (NOT published publicly yet)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Create or update public GitHub Release with signed APK
+        if: github.event_name == 'push' || inputs.publish_release == true
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.meta.outputs.tag }}
