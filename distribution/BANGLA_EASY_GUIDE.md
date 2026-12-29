@@ -1,73 +1,59 @@
-# AL-QURAN DIGITAL — সহজ বাংলা গাইড (GitHub + ফ্রি APK ডাউনলোড)
+# AL-QURAN DIGITAL — সহজ বাংলা গাইড (Android Studio ছাড়াই Signed APK)
 
 **অ্যাপের নাম:** AL-QURAN DIGITAL  
 **ব্র্যান্ড:** Powered by IQRAFUL  
 **ডেভেলপার:** MD Arif Bin Younus  
-**আপনার GitHub রিপোজিটরি:** `https://github.com/bariamarnai-ctrl/myquran`
+**GitHub রিপোজিটরি:** `https://github.com/bariamarnai-ctrl/myquran`
 
-> **গুরুত্বপূর্ণ নিরাপত্তা কথা:** আপনার পাসওয়ার্ড, OTP বা প্রাইভেট কীস্টোর ফাইল কখনোই AI Studio বা অন্য কাউকে দেবেন না।
-
----
-
-## যা প্রস্তুত করে দেওয়া হয়েছে
-1. **GitHub অটো-রিলিজ সিস্টেম** (`.github/workflows/release-apk.yml`) — এটি চালু করলে GitHub নিজেই সাইনকৃত Release APK ও AAB তৈরি করবে এবং সরাসরি `v1.0.0` Release-এ APK আপলোড করে আসল ডাউনলোড লিংক ও SHA-256 তৈরি করে দেবে।
-2. **ডাউনলোড ওয়েবসাইট** (`website/public/`) — `https://github.com/bariamarnai-ctrl/myquran/releases` লিংক যুক্ত করা হয়েছে। আসল APK আপলোড হওয়ার আগ পর্যন্ত ডাউনলোড বাটনটি সঠিকভাবে “অপেক্ষমাণ” অবস্থা দেখাবে (কোনো নকল লিংক নেই)।
-3. **ভবিষ্যৎ আপডেট ও Google Play প্রস্তুতি** — `applicationId` (`com.aistudio.alqurandigital.kqzmpn`), Backup নিয়ম ও AAB ফাইল তৈরির ব্যবস্থা প্রস্তুত।
+> **নিরাপত্তা নিয়ম:** আপনার পাসওয়ার্ড, OTP বা `my-upload-key.jks` ফাইল কখনোই AI Studio, চ্যাট বা GitHub কোডে দেবেন না।
 
 ---
 
-## এখন আপনাকে যে সহজ ৫টি ধাপ করতে হবে
+## যা ইতিমধ্যেই প্রস্তুত আছে (স্বয়ংক্রিয়)
+1. **Release Signing Configuration** (`app/build.gradle.kts`) — `my-upload-key.jks`, alias `upload`, `STORE_PASSWORD`, `KEY_PASSWORD` পড়ার জন্য প্রস্তুত।
+2. **Upload Keystore তৈরির সহজ স্ক্রিপ্ট** (`distribution/scripts/setup-upload-key.sh`) — কোনো Android Studio লাগবে না!
+3. **GitHub Actions Build System** (`.github/workflows/release-apk.yml`) — স্বয়ংক্রিয়ভাবে টেস্ট, সাইনকৃত APK ও AAB তৈরি, সিগনেচার যাচাই, SHA-256 হিসাব করে **Artifacts**-এ রাখবে। ডিফল্টভাবে **`publish_release = false`** থাকায় কোনো Public Release তৈরি হবে না।
 
-### ধাপ ১: AI Studio থেকে প্রজেক্ট GitHub-এ পাঠান
-1. চ্যাটে দেখানো **GitHub** বাটনে ক্লিক করুন।
-2. আপনার GitHub অ্যাকাউন্ট অনুমোদন করে **`bariamarnai-ctrl/myquran`** রিপোজিটরিতে কোড পাঠিয়ে দিন (Push/Sync)।
+---
 
-### ধাপ ২: নিজের সাইনিং কী (Keystore) তৈরি করে নিরাপদে রাখুন
-এটি শুধু **একবার** করতে হবে (নিজের কম্পিউটারে বা Android Studio-র Build → Generate Signed Bundle/APK থেকেও করা যায়):
-```bash
-keytool -genkeypair -v -keystore my-upload-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
-```
-- এই `my-upload-key.jks` ফাইল এবং এর পাসওয়ার্ড অবশ্যই একটি নিরাপদ USB ড্রাইভে / পাসওয়ার্ড ম্যানেজারে ব্যাকআপ রাখবেন।
-- GitHub-এ বা চ্যাটে কখনোই `.jks` ফাইলটি আপলোড করবেন না।
+## Android Studio ছাড়াই মাত্র ৪টি সহজ ধাপ
 
-### ধাপ ৩: GitHub Secrets-এ ৩টি তথ্য যোগ করুন
-আপনার রিপোজিটরিতে যান:  
-`Settings → Secrets and variables → Actions → New repository secret`
+### ধাপ ১: ব্রাউজারে ফ্রি টার্মিনালে Upload Keystore তৈরি করুন (একবারই)
+1. ব্রাউজারে খুলুন: **`https://shell.cloud.google.com`** *(আপনার Google অ্যাকাউন্টেই ফ্রি চালু হবে — কোনো সফটওয়্যার ইনস্টল করতে হবে না)*।
+2. এই ফাইলটি আপলোড করে অথবা GitHub-এ push করার পর নিচের **একটি লাইন** চালিয়ে দিন:
+   ```bash
+   bash distribution/scripts/setup-upload-key.sh
+   ```
+   *(যদি রিপোজিটরি আগে clone করা না থাকে, আগে লিখুন: `git clone https://github.com/bariamarnai-ctrl/myquran.git && cd myquran && bash distribution/scripts/setup-upload-key.sh`)*
+3. স্ক্রিপ্টটি আপনার কাছে একটি শক্তিশালী পাসওয়ার্ড চাইবে (টাইপ করার সময় দেখা যাবে না)।
+4. তৈরি হয়ে যাবে:
+   - `~/alquran-signing/my-upload-key.jks` *(নিরাপদে ডাউনলোড করে USB বা ব্যক্তিগত ড্রাইভে ব্যাকআপ রাখুন!)*
+   - `~/alquran-signing/ANDROID_KEYSTORE_BASE64.txt` *(শুধু পরের ধাপে কপি করার জন্য)*
 
-এই ৩টি Secret যোগ করুন:
-1. **`ANDROID_KEYSTORE_BASE64`** — আপনার `my-upload-key.jks` ফাইলের Base64 টেক্সট (কম্পিউটারে `base64 -w 0 my-upload-key.jks` লিখে কপি করা যায়)।
-2. **`STORE_PASSWORD`** — কীস্টোরের পাসওয়ার্ড।
-3. **`KEY_PASSWORD`** — কী-এর পাসওয়ার্ড।
+### ধাপ ২: GitHub Secrets-এ ৩টি তথ্য যোগ করুন
+GitHub-এ যান: `bariamarnai-ctrl/myquran` → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**
 
-### ধাপ ৪: এক ক্লিকে Release Signed APK তৈরি করুন (এখনো পাবলিক রিলিজ ছাড়া)
-1. GitHub রিপোজিটরির **Actions** ট্যাবে যান।
-2. বাম পাশ থেকে **`Build Signed Release APK`** নির্বাচন করুন।
-3. ডান পাশের **`Run workflow`** বাটনে ক্লিক করুন:
+1. **`ANDROID_KEYSTORE_BASE64`** → `ANDROID_KEYSTORE_BASE64.txt` ফাইলের ভেতরের পুরো লেখা পেস্ট করুন।
+2. **`STORE_PASSWORD`** → ধাপ ১-এ আপনার দেওয়া পাসওয়ার্ড।
+3. **`KEY_PASSWORD`** → একই পাসওয়ার্ড।
+
+*(কপি করা শেষ হলে `ANDROID_KEYSTORE_BASE64.txt` ফাইলটি ডিলিট করে দেবেন — শুধু `my-upload-key.jks` ও পাসওয়ার্ড ব্যাকআপে রাখবেন।)*
+
+### ধাপ ৩: এক ক্লিকে Signed APK তৈরি করুন (Public Release হবে না)
+1. GitHub-এ **`Actions`** ট্যাবে যান।
+2. বাম পাশ থেকে **`Build Signed Release APK`** ক্লিক করুন।
+3. **`Run workflow`** বাটনে ক্লিক করুন:
    - `release_tag`: `v1.0.0`
-   - `publish_release`: **`false`** (ডিফল্ট) রাখুন — এতে কোনো পাবলিক রিলিজ তৈরি হবে না।
-4. সবুজ **`Run workflow`** বাটনে চাপ দিন এবং কয়েক মিনিট অপেক্ষা করুন।
-5. শেষ হলে নিচে **Artifacts** অংশ থেকে:
+   - `publish_release`: **`false`** *(এভাবেই রাখুন — কোনো Public Release হবে না)*
+4. সবুজ **`Run workflow`** বাটনে চাপ দিন।
+5. কাজ শেষ হলে (সবুজ টিক ✓) নিচের **Artifacts** অংশ থেকে:
    - **`al-quran-digital-apk-v1.0.0`** (সাইনকৃত Release APK — আগে নিজের ফোনে টেস্ট করুন)
    - **`al-quran-digital-aab-v1.0.0`** (ভবিষ্যতের Google Play Store-এর জন্য)
-   ডাউনলোড করুন।
-6. যখন পাবলিক রিলিজ প্রকাশ করতে চাইবেন, তখন আবার **Run workflow** চালিয়ে `publish_release` **`true`** করে দিলেই `v1.0.0` Release, আসল Download URL এবং SHA-256 তৈরি হয়ে যাবে।
+   ডাউনলোড করতে পারবেন।
 
-### ধাপ ৫: ওয়েবসাইটের Download বাটনে আসল লিংক যুক্ত করুন ও Firebase-এ প্রকাশ করুন
-1. GitHub Release-এ তৈরি হওয়া ৪টি লাইন (`releaseDate`, `fileSizeLabel`, `sha256`, `apkDownloadUrl`) **`website/public/config.js`** ফাইলে বসান।
-2. Firebase Console (`https://console.firebase.google.com`) থেকে একটি ফ্রি **Spark** প্রজেক্ট তৈরি করুন।
-3. কম্পিউটারে `.firebaserc.example` ফাইলটি কপি করে `.firebaserc` নামে সেভ করুন এবং `<YOUR_FIREBASE_PROJECT_ID>`-এর জায়গায় আপনার আসল Project ID বসান।
-4. টার্মিনালে চালান:
-   ```bash
-   firebase login
-   firebase deploy --only hosting
-   ```
-   *(শুধুমাত্র ওয়েবসাইট Firebase Hosting-এ যাবে; APK ফাইল সবসময় GitHub Releases-এই থাকবে।)*
+> **নোট:** রিপোজিটরি Public হলে GitHub-এ লগইন করা অন্য ব্যবহারকারীরাও Actions Artifacts দেখতে পারে। তবে আপনার **`my-upload-key.jks`** কখনোই Artifacts বা রিপোজিটরিতে রাখা হয় না — এটি সম্পূর্ণ নিরাপদ থাকে।
 
----
-
-## ভবিষ্যতে নতুন আপডেট (v1.1.0, v1.2.0...) প্রকাশের নিয়ম
-1. **একই** `my-upload-key.jks` এবং **একই** `applicationId` ব্যবহার করবেন।
-2. `app/build.gradle.kts` ফাইলে `versionCode` ১ করে বাড়ান (যেমন: `1` → `2`) এবং `versionName` আপডেট করুন (যেমন: `"1.1.0"`)।
-3. কোড GitHub-এ পাঠিয়ে **Actions → Run workflow** থেকে নতুন ট্যাগ (`v1.1.0`) দিয়ে রান করুন।
-4. নতুন লিংক ও SHA-256 `website/public/config.js`-এ বসিয়ে আবার `firebase deploy --only hosting` চালান।
-5. ব্যবহারকারীদের জানিয়ে দিন: **“পুরোনো অ্যাপ আনইনস্টল করবেন না, সরাসরি নতুন APK ওপরে ইনস্টল করুন।”**
+### ধাপ ৪: পরে যখন সবার জন্য প্রকাশ করতে চাইবেন
+1. নিজের ফোনে APK টেস্ট করে সব ঠিক মনে হলে **Actions → `Build Signed Release APK` → Run workflow**-এ গিয়ে `publish_release` **`true`** করে দিন।
+2. তখন **`v1.0.0` Public Release** তৈরি হবে এবং আসল Download URL ও SHA-256 পাবেন।
+3. সেই মানগুলো `website/public/config.js`-এ বসিয়ে Firebase Hosting Spark-এ `firebase deploy --only hosting` চালালেই ডাউনলোড ওয়েবসাইটের বাটন চালু হবে।

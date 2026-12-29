@@ -141,14 +141,14 @@ jobs:
             fi
           fi
 
-      - name: Save signed APK as private workflow artifact
+      - name: Save signed APK as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: al-quran-digital-apk-${{ steps.meta.outputs.tag }}
           path: ${{ steps.artifacts.outputs.apk_path }}
           retention-days: 30
 
-      - name: Save signed AAB as private workflow artifact (for future Google Play)
+      - name: Save signed AAB as workflow artifact (for future Google Play)
         uses: actions/upload-artifact@v4
         with:
           name: al-quran-digital-aab-${{ steps.meta.outputs.tag }}
